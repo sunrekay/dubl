@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c1e0f9">
+  <link rel="canonical" href="https://sunrekay.github.io/dubl/">
+  <meta property="og:url" content="https://sunrekay.github.io/dubl/">
+  <title>Дубль | Цифровой двойник для видеозвонков</title>
+  <meta name="description" content="Сравните кадр с камеры и цифрового двойника в интерактивном примере. Узнайте, как Дубль будет работать в российских сервисах видеосвязи.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Дубль | Ваш цифровой двойник для видеозвонков">
+  <meta property="og:description" content="Говорите как обычно, пока ваш аватар в кадре. Сравните два образа в интерактивном демо без регистрации.">
+  <meta property="og:image" content="https://sunrekay.github.io/dubl/media/share.jpg">
+  <meta property="og:image:alt" content="Дубль. Сравнение аватара с изображением с камеры">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/landscape.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip body-1" href="#main">Перейти к содержанию</a>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
+<symbol id="arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+<symbol id="arrows-out-simple" viewBox="0 0 256 256"><path d="M216,48V96a8,8,0,0,1-16,0V67.31l-50.34,50.35a8,8,0,0,1-11.32-11.32L188.69,56H160a8,8,0,0,1,0-16h48A8,8,0,0,1,216,48ZM106.34,138.34,56,188.69V160a8,8,0,0,0-16,0v48a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16H67.31l50.35-50.34a8,8,0,0,0-11.32-11.32Z"/></symbol>
+<symbol id="arrows-in-simple" viewBox="0 0 256 256"><path d="M213.66,53.66,163.31,104H192a8,8,0,0,1,0,16H144a8,8,0,0,1-8-8V64a8,8,0,0,1,16,0V92.69l50.34-50.35a8,8,0,0,1,11.32,11.32ZM112,136H64a8,8,0,0,0,0,16H92.69L42.34,202.34a8,8,0,0,0,11.32,11.32L104,163.31V192a8,8,0,0,0,16,0V144A8,8,0,0,0,112,136Z"/></symbol>
+<symbol id="arrows-left-right" viewBox="0 0 256 256"><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></symbol>
+<symbol id="arrows-counter-clockwise" viewBox="0 0 256 256"><path d="M88,104H40a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V76.69L62.63,62.06A95.43,95.43,0,0,1,130,33.94h.53a95.36,95.36,0,0,1,67.07,27.33,8,8,0,0,1-11.18,11.44,79.52,79.52,0,0,0-55.89-22.77h-.45A79.56,79.56,0,0,0,73.94,73.37L59.31,88H88a8,8,0,0,1,0,16Zm128,48H168a8,8,0,0,0,0,16h28.69l-14.63,14.63a79.56,79.56,0,0,1-56.13,23.43h-.45a79.52,79.52,0,0,1-55.89-22.77,8,8,0,1,0-11.18,11.44,95.36,95.36,0,0,0,67.07,27.33H126a95.43,95.43,0,0,0,67.36-28.12L208,179.31V208a8,8,0,0,0,16,0V160A8,8,0,0,0,216,152Z"/></symbol>
+<symbol id="microphone" viewBox="0 0 256 256"><path d="M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V240a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z"/></symbol>
+<symbol id="microphone-slash" viewBox="0 0 256 256"><path d="M213.92,218.62l-160-176A8,8,0,0,0,42.08,53.38L80,95.09V128a48,48,0,0,0,69.11,43.12l11.1,12.2A63.41,63.41,0,0,1,128,192a64.07,64.07,0,0,1-64-64,8,8,0,0,0-16,0,80.11,80.11,0,0,0,72,79.6V240a8,8,0,0,0,16,0V207.59a78.83,78.83,0,0,0,35.16-12.22l30.92,34a8,8,0,1,0,11.84-10.76ZM128,160a32,32,0,0,1-32-32V112.69l41.66,45.82A32,32,0,0,1,128,160Zm57.52-3.91A63.32,63.32,0,0,0,192,128a8,8,0,0,1,16,0,79.16,79.16,0,0,1-8.11,35.12,8,8,0,0,1-7.19,4.49,7.88,7.88,0,0,1-3.51-.82A8,8,0,0,1,185.52,156.09ZM84,44.87A48,48,0,0,1,176,64v64a49.19,49.19,0,0,1-.26,5,8,8,0,0,1-8,7.17,8.13,8.13,0,0,1-.84,0,8,8,0,0,1-7.12-8.79c.11-1.1.17-2.24.17-3.36V64A32,32,0,0,0,98.64,51.25,8,8,0,1,1,84,44.87Z"/></symbol>
+<symbol id="video-camera" viewBox="0 0 256 256"><path d="M251.77,73a8,8,0,0,0-8.21.39L208,97.05V72a16,16,0,0,0-16-16H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V159l35.56,23.71A8,8,0,0,0,248,184a8,8,0,0,0,8-8V80A8,8,0,0,0,251.77,73ZM192,184H32V72H192V184Zm48-22.95-32-21.33V116.28L240,95Z"/></symbol>
+<symbol id="video-camera-slash" viewBox="0 0 256 256"><path d="M251.77,73a8,8,0,0,0-8.21.39L208,97.05V72a16,16,0,0,0-16-16H113.06a8,8,0,0,0,0,16H192v87.63a8,8,0,0,0,16,0V159l35.56,23.71A8,8,0,0,0,248,184a8,8,0,0,0,8-8V80A8,8,0,0,0,251.77,73ZM240,161.05l-32-21.33V116.28L240,95ZM53.92,34.62A8,8,0,1,0,42.08,45.38L51.73,56H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H182.64l19.44,21.38a8,8,0,1,0,11.84-10.76ZM32,184V72H66.28L168.1,184Z"/></symbol>
+<symbol id="phone-fill" viewBox="0 0 256 256"><path d="M231.88,175.08A56.26,56.26,0,0,1,176,224C96.6,224,32,159.4,32,80A56.26,56.26,0,0,1,80.92,24.12a16,16,0,0,1,16.62,9.52l21.12,47.15,0,.12A16,16,0,0,1,117.39,96c-.18.27-.37.52-.57.77L96,121.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,16,16,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,231.88,175.08Z"/></symbol>
+<symbol id="waveform" viewBox="0 0 256 256"><path d="M56,96v64a8,8,0,0,1-16,0V96a8,8,0,0,1,16,0ZM88,24a8,8,0,0,0-8,8V224a8,8,0,0,0,16,0V32A8,8,0,0,0,88,24Zm40,32a8,8,0,0,0-8,8V192a8,8,0,0,0,16,0V64A8,8,0,0,0,128,56Zm40,32a8,8,0,0,0-8,8v64a8,8,0,0,0,16,0V96A8,8,0,0,0,168,88Zm40-16a8,8,0,0,0-8,8v96a8,8,0,0,0,16,0V80A8,8,0,0,0,208,72Z"/></symbol>
+<symbol id="x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+<symbol id="check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="user-focus" viewBox="0 0 256 256"><path d="M224,40V76a8,8,0,0,1-16,0V48H180a8,8,0,0,1,0-16h36A8,8,0,0,1,224,40Zm-8,132a8,8,0,0,0-8,8v28H180a8,8,0,0,0,0,16h36a8,8,0,0,0,8-8V180A8,8,0,0,0,216,172ZM76,208H48V180a8,8,0,0,0-16,0v36a8,8,0,0,0,8,8H76a8,8,0,0,0,0-16ZM40,84a8,8,0,0,0,8-8V48H76a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V76A8,8,0,0,0,40,84Zm136,92a8,8,0,0,1-6.41-3.19,52,52,0,0,0-83.2,0,8,8,0,1,1-12.8-9.62A67.94,67.94,0,0,1,101,141.51a40,40,0,1,1,53.94,0,67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,176,176Zm-48-40a24,24,0,1,0-24-24A24,24,0,0,0,128,136Z"/></symbol>
+<symbol id="webcam" viewBox="0 0 256 256"><path d="M168,104a40,40,0,1,0-40,40A40,40,0,0,0,168,104Zm-64,0a24,24,0,1,1,24,24A24,24,0,0,1,104,104Zm120,96H136V183.6a80,80,0,1,0-16,0V200H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM64,104a64,64,0,1,1,64,64A64.07,64.07,0,0,1,64,104Z"/></symbol>
+<symbol id="arrow-up" viewBox="0 0 256 256"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></symbol>
+<symbol id="plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
+  </svg>
+  <header class="site-header">
+    <nav class="bar" aria-label="Основная навигация">
+      <a class="brand heading-5" href="#home" aria-current="location"><img src="favicon.svg" width="36" height="32" alt="">Дубль</a>
+      <div class="nav-links title-4">
+        <a href="#features">Возможности</a>
+        <a href="#how">Как это работает</a>
+        <a href="#faq">Вопросы</a>
+      </div>
+      <button class="btn button-sm" data-compare>Сравнить образы <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
+      <button id="menu-button" aria-expanded="false" aria-label="Открыть меню" aria-controls="menu"><span></span><span></span></button>
+    </nav>
+    <nav id="menu" class="heading-4" aria-label="Мобильное меню" inert>
+      <a href="#home" aria-current="location">Главная</a>
+      <a href="#features">Возможности</a>
+      <a href="#how">Как это работает</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="headline">
+      <div class="intro">
+        <h1 class="heading-1" id="headline"><span class="desktop-prefix">Ваш </span><span class="hero-term">цифровой двойник</span><br> для видеозвонков</h1>
+        <p class="title-2">Говорите как обычно. Аватар двигает губами в такт<br class="wide"> вашей речи, пока камера выключена.</p>
+        <button data-compare class="btn button-md">Сравнить образы <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
+      </div>
+      <div class="demo-wrap">
+        <div class="demo" id="demo" role="group" aria-label="Интерактивный пример звонка" aria-describedby="demo-notice">
+          <div class="screen">
+            <img class="main-image portrait" src="media/avatar.webp" alt="Двойник Анны в светлом пиджаке в рабочем кабинете" width="1254" height="624" fetchpriority="high">
+            <div class="badge caption-1">
+              <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <svg class="muted-icon" aria-hidden="true"><use href="#microphone-slash"/></svg>
+              <span id="who">Ваш двойник</span>
+            </div>
+            <button type="button" class="pip" aria-label="Вы. Поменять местами камеру и двойника" title="Поменять местами">
+              <img src="media/camera.webp" alt="" width="1254" height="624" fetchpriority="high">
+              <span class="pip-tag caption-3" id="pip-label">Вы</span>
+              <span class="swap"><svg aria-hidden="true"><use href="#arrows-left-right"/></svg></span>
+            </button>
+            <div class="offscreen" hidden>
+              <svg aria-hidden="true"><use href="#video-camera-slash"/></svg>
+              <p class="title-3">Видео выключено</p>
+            </div>
+            <div class="controls">
+              <button type="button" class="round" data-command="mic" aria-pressed="false" aria-label="Выключить микрофон в демо" title="Выключить микрофон в демо">
+                <svg aria-hidden="true"><use href="#microphone"/></svg>
+              </button>
+              <button type="button" class="round" data-command="video" aria-pressed="false" aria-label="Выключить видео в демо" title="Выключить видео в демо">
+                <svg aria-hidden="true"><use href="#video-camera"/></svg>
+              </button>
+              <button type="button" class="round end-call" data-command="end" aria-label="Завершить демо" title="Завершить демо">
+                <svg aria-hidden="true"><use href="#phone-fill"/></svg>
+              </button>
+            </div>
+            <div class="ended" hidden>
+              <p class="heading-5">Пример звонка завершён</p>
+              <button class="btn button-sm" type="button" data-command="restart"><svg aria-hidden="true"><use href="#arrows-counter-clockwise"/></svg>Повторить демо</button>
+            </div>
+            <button type="button" class="expand round" aria-label="Развернуть демо" title="Развернуть демо">
+              <svg aria-hidden="true"><use href="#arrows-out-simple"/></svg>
+            </button>
+            <span class="sr-only" aria-live="polite" id="demo-status"></span>
+          </div>
+        </div>
+      </div>
+      <p class="demo-notice caption-1" id="demo-notice">Нажмите на миниатюру для сравнения</p>
+    </section>
+    <dialog id="viewer" aria-label="Демонстрация звонка крупным планом"></dialog>
+    <section class="section benefits" id="features" aria-labelledby="features-title" data-reveal>
+      <div class="benefits-copy">
+        <h2 class="heading-2" id="features-title">На встрече, даже<br> если вы в пути</h2>
+        <p class="body-3">До прибытия в Петербург ещё час, а команда уже на связи. Откройте ноутбук и включите Дубль.</p>
+        <ul class="benefit-list">
+          <li>
+            <svg aria-hidden="true"><use href="#waveform"/></svg>
+            <div><h3 class="heading-6">Ваш настоящий голос</h3>
+            <p class="body-3">Вы ведёте разговор сами. Аватар двигает губами в ритме вашей речи.</p></div>
+          </li>
+          <li>
+            <svg aria-hidden="true"><use href="#user-focus"/></svg>
+            <div><h3 class="heading-6">Привычный вид в кадре</h3>
+            <p class="body-3">Выберите образ заранее. Свет и ракурс останутся такими же, как при записи.</p></div>
+          </li>
+          <li>
+            <svg aria-hidden="true"><use href="#video-camera-slash"/></svg>
+            <div><h3 class="heading-6">Всё лишнее за кадром</h3>
+            <p class="body-3">Камера ноутбука может быть закрыта. Попутчики и обстановка вокруг останутся за кадром.</p></div>
+          </li>
+        </ul>
+      </div>
+      <figure class="scenario">
+        <img src="media/train.webp" loading="lazy" decoding="async" alt="Анна разговаривает с коллегами из поезда" width="1080" height="1080">
+        <figcaption class="caption-1"><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>«Да, я в поезде. Давайте начнём»</figcaption>
+      </figure>
+    </section>
+
+    <section id="how" class="how" aria-labelledby="how-title">
+      <div class="section" data-reveal>
+        <h2 class="heading-2" id="how-title">Как это работает</h2>
+        <ol class="steps">
+          <li>
+            <div class="illustration" aria-hidden="true">
+              <div class="viewfinder">
+                <img src="media/avatar.webp" alt="" width="1254" height="624" loading="lazy">
+                <svg><use href="#user-focus"/></svg>
+                <span class="rec"></span>
+              </div>
+            </div>
+            <h3 class="heading-5">1. Запишите видео</h3>
+            <p class="body-3">Сядьте лицом к свету и произнесите несколько фраз. Дубль создаст аватар на основе этой записи.</p>
+          </li>
+          <li>
+            <div class="illustration" aria-hidden="true">
+              <div class="soundcheck"><img src="media/avatar.webp" alt="" width="1254" height="624" loading="lazy">
+              <span class="level" id="level"></span><svg><use href="#check"/></svg></div>
+            </div>
+            <h3 class="heading-5">2. Проверьте двойника</h3>
+            <p class="body-3">Скажите пару слов в микрофон. В окне предпросмотра вы увидите, как аватар повторяет вашу речь.</p>
+          </li>
+          <li>
+            <div class="illustration" aria-hidden="true">
+              <div class="camera-list title-4">
+                <div><svg><use href="#webcam"/></svg>Встроенная камера</div>
+                <div><img src="favicon.svg" alt="" width="20" height="20">Дубль<svg><use href="#check"/></svg></div>
+              </div>
+            </div>
+            <h3 class="heading-5">3. Включите Дубль</h3>
+            <p class="body-3">В настройках встречи выберите камеру «Дубль». Коллеги увидят ваш образ с пометкой «Аватар».</p>
+          </li>
+        </ol>
+        <div class="services">
+          <p class="title-4">Планируем поддержку</p>
+          <ul class="heading-6">
+            <li>Яндекс Телемост</li><li>VK Звонки</li><li>МТС Линк</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="tagline" aria-label="Главное">
+      <img src="favicon.svg" width="56" height="48" alt="">
+      <p class="heading-1" id="tagline">Вы ведёте разговор.<br> Дубль держит кадр.</p>
+    </section>
+
+    <section id="faq" class="section faq" aria-labelledby="faq-title" data-reveal>
+      <h2 class="heading-2" id="faq-title">Частые вопросы</h2>
+      <div class="questions">
+        <details>
+          <summary class="title-2">Можно ли уже создать своего двойника?</summary>
+          <p class="body-3">Дубль в разработке. На странице можно сравнить два подготовленных изображения и попробовать кнопки звонка. Демо не обращается к вашей камере или микрофону. Создание своего аватара появится на этапе тестирования.</p>
+        </details>
+        <details>
+          <summary class="title-2">Двойник может говорить за меня?</summary>
+          <p class="body-3">Нет. Вы сами участвуете во встрече, а собеседники слышат ваш голос с микрофона. Двойник будет отвечать только за изображение.</p>
+        </details>
+        <details>
+          <summary class="title-2">Нужно ли держать камеру включённой?</summary>
+          <p class="body-3">Камера понадобится при создании аватара. На звонке для движения губ будет достаточно звука с вашего микрофона.</p>
+        </details>
+        <details>
+          <summary class="title-2">Коллеги поймут, что видят аватар?</summary>
+          <p class="body-3">Да, в кадре будет видна пометка «Аватар». Перед звонком предупредите участников и уточните, разрешены ли виртуальные камеры в вашей компании.</p>
+        </details>
+        <details>
+          <summary class="title-2">В каких сервисах будет работать Дубль?</summary>
+          <p class="body-3">Сначала планируем проверить виртуальную камеру в Яндекс Телемосте, VK Звонках и МТС Линк на компьютере. Точный список совместимых приложений сообщим перед тестированием.</p>
+        </details>
+        <details>
+          <summary class="title-2">Сколько стоит Дубль?</summary>
+          <p class="body-3">Посмотреть пример можно бесплатно и без регистрации. Цены на создание персонального двойника пока не определены.</p>
+        </details>
+        <details>
+          <summary class="title-2">Можно ли попробовать демо на телефоне?</summary>
+          <p class="body-3">Да. Нажмите «Сравнить образы» и проведите пальцем по снимку. В примере звонка можно нажать на миниатюру, чтобы поменять местами камеру и двойника.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="last" aria-labelledby="last-title">
+      <div data-reveal>
+        <h2 class="heading-2" id="last-title">Что увидят<br> ваши коллеги?</h2>
+        <p class="body-2">Сравните кадр с камеры и образ для встречи.</p>
+        <button data-compare class="btn button-md">Сравнить образы <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
+        <p class="caption-1">Без регистрации и доступа к камере</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="section footer-inner">
+      <a class="brand heading-5" href="#home"><img src="favicon.svg" width="36" height="32" alt="">Дубль</a>
+      <div class="legal-links title-4">
+        <button data-policy="privacy">Конфиденциальность</button>
+        <button data-policy="terms">Условия использования</button>
+      </div>
+      <a class="back title-4" href="#home">Наверх <svg aria-hidden="true"><use href="#arrow-up"/></svg></a>
+    </div>
+  </footer>
+  <dialog class="modal comparison" id="comparison" aria-labelledby="compare-title">
+    <button class="close" data-close aria-label="Закрыть"><svg aria-hidden="true"><use href="#x"/></svg></button>
+    <h2 class="heading-5" id="compare-title">Камера и двойник</h2>
+    <p class="body-3" id="compare-help">Передвиньте разделитель, чтобы увидеть разницу.</p>
+    <div class="compare-photos">
+      <img src="media/avatar.webp" alt="Деловой образ в рабочем кабинете" width="1254" height="624">
+      <div class="before"><img src="media/camera.webp" alt="Домашний образ на диване" width="1254" height="624"></div>
+      <div class="divider" aria-hidden="true"><svg><use href="#arrows-left-right"/></svg></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Доля кадра с камеры" aria-describedby="compare-help" id="compare-range">
+    </div>
+    <div class="compare-choices button-sm">
+      <button data-pos="100">Камера</button>
+      <button data-pos="50">Поровну</button>
+      <button data-pos="0">Двойник</button>
+    </div>
+    <p class="caption-2">В демо используются готовые кадры. Доступ к камере и микрофону не нужен.</p>
+  </dialog>
+  <dialog class="modal" id="privacy" aria-labelledby="privacy-title">
+    <button class="close" data-close aria-label="Закрыть"><svg aria-hidden="true"><use href="#x"/></svg></button>
+    <h2 class="heading-5" id="privacy-title">Конфиденциальность</h2>
+    <div class="policy body-3">
+      <p>Это демонстрационная версия Дубля. Изображения в примере подготовлены заранее. Страница не запрашивает доступ к устройствам ввода и не записывает звук или видео.</p>
+      <p>Сравнение работает в вашем браузере. Страница не использует стороннюю аналитику, не устанавливает рекламные файлы cookie и не собирает контактные данные.</p>
+      <p>Сайт размещён на GitHub Pages. Для обеспечения безопасности хостинг регистрирует сетевые адреса посетителей. <a class="text-link" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">Подробнее в документации GitHub</a>.</p>
+    </div>
+    <button class="btn button-md" data-close>Закрыть</button>
+  </dialog>
+  <dialog class="modal" id="terms" aria-labelledby="terms-title">
+    <button class="close" data-close aria-label="Закрыть"><svg aria-hidden="true"><use href="#x"/></svg></button>
+    <h2 class="heading-5" id="terms-title">Условия использования</h2>
+    <div class="policy body-3">
+      <p>Страница показывает концепцию Дубля. Пример звонка имитирует работу интерфейса и не создаёт аватар посетителя. Все персонажи вымышлены.</p>
+      <p>Просмотр бесплатный. Для демонстрации использованы заранее подготовленные кадры. Функции персонального аватара описывают планы разработки.</p>
+      <p>Названия сервисов видеосвязи приведены для описания планов совместимости. Партнёрство с их владельцами не заявляется.</p>
+    </div>
+    <button class="btn button-md" data-close>Закрыть</button>
+  </dialog>
+</body>
+</html>
